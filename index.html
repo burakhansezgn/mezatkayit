@@ -72,10 +72,37 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}
 #cekilisDlg input[type=number]{min-width:0}
 .ck-sonuc{background:#0e1218;border:1px solid rgba(212,160,23,0.45);border-radius:10px;padding:12px;margin-top:10px;text-align:left}
 .ck-sonuc b{color:#f3cf63}
+
+/* --- Altın parıltılı tema --- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 28% at 100% 0%,rgba(212,160,23,.22),transparent 70%),radial-gradient(70% 34% at 0% 100%,rgba(212,160,23,.24),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V235C110 175 250 300 400 195V300Z' fill='%23d4a017' fill-opacity='.10'/%3E%3Cpath d='M0 235C110 175 250 300 400 195' fill='none' stroke='%23e6b83a' stroke-width='2' stroke-opacity='.75'/%3E%3Cpath d='M0 262C120 205 255 295 400 228' fill='none' stroke='%23e6b83a' stroke-width='1.2' stroke-opacity='.45'/%3E%3C/svg%3E") bottom/100% 42% no-repeat}
+.ic2{width:18px;height:18px;fill:currentColor;flex:none}
+.hdr{position:relative;padding:14px 12px 16px;background:linear-gradient(180deg,rgba(212,160,23,.14),transparent);border-bottom:1px solid rgba(230,184,58,.45);display:flex;align-items:center;gap:10px;box-shadow:none}
+.hdr img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 16px rgba(212,160,23,.55);flex:none}
+.bsl{flex:1;text-align:center;min-width:0}
+.bsl b{display:block;flex:none;font:italic 700 27px/1.1 Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#fff3c4,#e6b83a 55%,#a8730f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bsl small{display:block;color:#e6c46a;font:italic 13px Georgia,serif;margin-top:3px}
+.tac{width:30px;height:22px;fill:#e6b83a;display:block;margin:0 auto -2px}.hk{width:12px;height:12px;fill:#e6b83a;display:inline;vertical-align:-1px}
+.hbtn{display:flex;flex-direction:column;gap:6px;flex:none}
+.hdr button{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:13px;border:1px solid rgba(230,184,58,.7);background:rgba(212,160,23,.12);color:#f8e7b0;box-shadow:0 0 10px rgba(212,160,23,.25)}
+button.g{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#1b1810,#0e0c08);color:#f8e7b0;border:1px solid rgba(230,184,58,.6);box-shadow:0 0 10px rgba(212,160,23,.22),inset 0 0 8px rgba(212,160,23,.1)}
+.bar{flex-wrap:wrap}.bar select{flex:1 1 100%}.bar button{flex:1;white-space:nowrap}
+.imp{flex-wrap:wrap}.imp button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;font-size:13px}
+#ara{padding-left:42px;background:#0b0a07 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e6b83a' d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") 12px 50%/20px no-repeat;border:1px solid rgba(230,184,58,.6);box-shadow:0 0 10px rgba(212,160,23,.2)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#e6b83a;box-shadow:0 0 0 2px rgba(230,184,58,.25)}
+.card.mk{background:linear-gradient(135deg,#15130c,#0e0f14);border:1px solid rgba(230,184,58,.5);box-shadow:0 0 14px rgba(212,160,23,.18),inset 0 0 18px rgba(212,160,23,.06)}
+.av{border:2px solid #e6b83a;box-shadow:0 0 0 3px rgba(212,160,23,.18),0 0 12px rgba(212,160,23,.4);background:radial-gradient(circle,#2a2210,#0e0c08);color:#f8e7b0}
+.ey{padding:0;cursor:pointer;box-shadow:0 0 10px rgba(212,160,23,.3)}
+.fab{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#f6d977,#c8921a 60%,#8a5d0a);color:#1a1205;border:2px solid #f8e7b0;box-shadow:0 0 22px rgba(230,184,58,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.fabcr{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:34px;height:24px;fill:#e6b83a;filter:drop-shadow(0 0 6px rgba(230,184,58,.7))}
+dialog{box-shadow:0 0 24px rgba(212,160,23,.3);border:1px solid rgba(230,184,58,.6)}
+dialog::backdrop{background:rgba(0,0,0,.74)}
+.prow{display:flex;gap:8px;align-items:center}.prow input{flex:1;min-width:0}.prow button{flex:none}
+.ik{width:42px;height:42px;padding:0;border-radius:50%}
+.prow .ey.wp{width:42px;height:42px;border-radius:50%}
 </style>
 </head>
 <body>
-<div id="hdr" class="hdr hide"><img src="icon-192.png?v=20261221" alt=""><b>Mezat Kayıt</b><button onclick="cikisYap()">Çıkış</button></div>
+<div id="hdr" class="hdr hide"><img src="icon-192.png?v=20261221" alt=""><div class="bsl"><svg class="tac" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8zm2.2 12h13.6v2H5.2z"/></svg><b>Mezat Kayıt</b><small>Birlikte Daha Keyifli... <svg class="hk" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></small></div><div class="hbtn"><button onclick="cikisYap()"><svg class="ic2" viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>Çıkış</button><button onclick="profilAc()"><svg class="ic2" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Profil</button></div></div>
 <div class="wrap">
 
 <div id="auth" class="hide">
@@ -106,35 +133,69 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}
 <div id="app" class="hide">
   <div class="bar">
     <select id="mezatSec" onchange="mezatDegis(this.value)"></select>
-    <button class="g" onclick="yeniMezat()">+ Mezat</button>
-    <button class="g hide" id="ekipBtn" onclick="ekipAc()">Ekip</button>
-    <button class="g" id="cekilisBtn" onclick="cekilisAc()">Çekiliş</button>
+    <button class="g" onclick="yeniMezat()"><svg class="ic2" viewBox="0 0 24 24"><path d="M1 21h12v2H1zM5.245 8.07l2.83-2.827 14.14 14.142-2.828 2.829zM12.317 1l5.657 5.656-2.83 2.83-5.654-5.66zM3.825 9.485l5.657 5.657-2.828 2.828-5.657-5.657z"/></svg>Mezat</button>
+    <button class="g hide" id="ekipBtn" onclick="ekipAc()"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Ekip</button>
+    <button class="g" id="cekilisBtn" onclick="cekilisAc()"><svg class="ic2" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>Çekiliş</button>
   </div>
   <div id="bosMezat" class="card bos hide">
     <b>Size atanmış mezat bulunmuyor</b><br>Mezatçıysanız "+ Mezat" ile kendi mezatınızı oluşturun.<br>Moderatörseniz mezatçınızdan sizi e-postanızla eklemesini isteyin.
   </div>
   <div id="liste" class="hide">
-    <input id="ara" placeholder="🔍 İsim, YouTube adı veya telefon ara" oninput="ciz()">
-    <button class="fab" onclick="kayitAc()">+ Yeni Kayıt</button>
+    <input id="ara" placeholder="İsim, YouTube adı veya telefon ara" oninput="ciz()">
+    <button class="fab" onclick="kayitAc()"><svg class="fabcr" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8zm2.2 12h13.6v2H5.2z"/></svg>+ Yeni Kayıt</button>
     <div class="row imp" style="margin:4px 0">
-      <button class="g hide" id="seciciBtn" onclick="rehberSec()">Rehberden Seç</button>
-      <button class="g hide" id="yapistirBtn" onclick="$('yapDlg').showModal()">Liste Yapıştır</button>
-      <button class="g hide" id="aktarBtn" onclick="$('vcfDosya').click()">.vcf Dosyası</button>
+      <button class="g hide" id="seciciBtn" onclick="rehberSec()"><svg class="ic2" viewBox="0 0 24 24"><path d="M20 0H4v2h16V0zM4 24h16v-2H4v2zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25s-1.01 2.25-2.25 2.25S9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/></svg>Rehberden Seç</button>
+      <button class="g hide" id="yapistirBtn" onclick="$('yapDlg').showModal()"><svg class="ic2" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>Liste Yapıştır</button>
+      <button class="g hide" id="aktarBtn" onclick="$('vcfDosya').click()"><svg class="ic2" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>.vcf Dosyası</button>
     </div>
     <input type="file" id="vcfDosya" accept=".vcf,text/vcard,text/x-vcard" class="hide" onchange="vcfOku(this)">
-    <div class="gorunum"><p class="m" id="sayac" style="margin:6px 0"></p><button class="g" id="gorBtn" onclick="gorunumDegis()" style="padding:6px 12px;font-size:13px"></button></div>
+    <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.23-d</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.23-e</p>
   </div>
 </div>
 </div>
+
+<dialog id="sozDlg">
+  <h3>Üyelik Sözleşmesi</h3>
+  <div style="max-height:46vh;overflow:auto;border:1px solid rgba(212,160,23,.3);border-radius:8px;padding:10px;font-size:14px;line-height:1.55;color:#d6dbe6">
+  <p><b>1. Konu.</b> Bu sözleşme, Mezat Kayıt uygulamasını ("Uygulama") kullanan kişi ("Üye") ile Uygulamayı işleten hizmet sağlayıcı arasındadır. Uygulama, canlı yayın mezatlarında müşteri kayıtlarının tutulması ve yönetilmesi için sunulur.</p>
+  <p><b>2. Üyelik.</b> Üye, doğru ve güncel bilgi vermeyi, hesap bilgilerinin güvenliğini korumayı ve hesabını başkasına devretmemeyi kabul eder.</p>
+  <p><b>3. Roller.</b> Mezatçı, kendi mezatının yöneticisidir ve moderatör ekleyip çıkarabilir. Moderatör, yalnızca yetkilendirildiği mezatın kayıtlarını görür ve yönetir.</p>
+  <p><b>4. Kişisel veriler.</b> Üye, Uygulamaya girdiği müşteri bilgilerinden (ad, telefon, YouTube ve WhatsApp kullanıcı adı vb.) veri sorumlusu olarak kendisi sorumludur. 6698 sayılı Kişisel Verilerin Korunması Kanunu ve ilgili mevzuata uygun hareket etmeyi, ilgili kişileri gerekli şekilde bilgilendirmeyi ve verileri hukuka uygun işlemeyi kabul eder. Hizmet sağlayıcı bu verileri yalnızca hizmetin sunulması için barındırır ve mezatlar arasında ayrı tutar.</p>
+  <p><b>5. Kullanım kuralları.</b> Uygulama hukuka aykırı amaçlarla, istenmeyen toplu mesaj göndermek için veya sistemin güvenliğini bozacak şekilde kullanılamaz.</p>
+  <p><b>6. Arama ve WhatsApp.</b> Uygulama, arama ve WhatsApp işlemlerini yalnızca Üye'nin her seferinde verdiği onayla ve cihazın kendi uygulamaları üzerinden başlatır; mesaj veya arama içeriklerine erişmez.</p>
+  <p><b>7. Fikri mülkiyet.</b> Uygulamanın adı, logosu, tasarımı ve yazılımı hizmet sağlayıcıya aittir; izinsiz kopyalanamaz ve taklit edilemez.</p>
+  <p><b>8. Hizmet ve sorumluluk.</b> Hizmet "olduğu gibi" sunulur, kesintisiz çalışacağı garanti edilmez. Verilerin yedeğini almak Üye'nin sorumluluğundadır. Yasal sınırlar saklıdır.</p>
+  <p><b>9. Fesih.</b> Üye, hesabının kapatılmasını talep edebilir. Kuralların ihlalinde hesap askıya alınabilir veya kapatılabilir.</p>
+  <p><b>10. Değişiklik.</b> Sözleşme güncellenebilir, değişiklikler Uygulama üzerinden duyurulur. Hesap oluşturarak bu sözleşmeyi okuduğunuzu ve kabul ettiğinizi beyan edersiniz.</p>
+  </div>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="sozOnay" onchange="$('sozBtn').disabled=!this.checked" style="width:auto;margin:3px 0 0"><span>Üyelik sözleşmesini okudum ve kabul ediyorum.</span></label>
+  <div class="row"><button id="sozBtn" onclick="kayitTamamla()" disabled>Kabul Et ve Hesap Oluştur</button><button class="g" onclick="sozDlg.close()">Vazgeç</button></div>
+</dialog>
+
+<dialog id="izinDlg">
+  <h3 id="izinBaslik"></h3>
+  <p id="izinMetin" class="m" style="line-height:1.55"></p>
+  <div class="row"><button onclick="izinOnay()">İzin ver ve aç</button><button class="g" onclick="izinDlg.close()">Vazgeç</button></div>
+</dialog>
+
+<dialog id="profilDlg">
+  <h3>Profilim</h3>
+  <p class="m" id="profilEposta" style="margin-top:0"></p>
+  <label class="m">YouTube kanal linki</label>
+  <div class="prow"><input id="p_kanal" placeholder="https://youtube.com/@kanaliniz" inputmode="url"><button class="g ik" onclick="kopyala('p_kanal')" aria-label="Kopyala"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button><button class="ey wp" onclick="paylasWa('p_kanal')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
+  <label class="m">Canlı yayın linki</label>
+  <div class="prow"><input id="p_canli" placeholder="https://youtube.com/live/..." inputmode="url"><button class="g ik" onclick="kopyala('p_canli')" aria-label="Kopyala"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button><button class="ey wp" onclick="paylasWa('p_canli')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
+  <div class="row" style="margin-top:10px"><button onclick="profilKaydet()">Kaydet</button><button class="g" onclick="profilDlg.close()">Kapat</button></div>
+</dialog>
 
 <dialog id="kayitDlg">
   <h3 id="kayitBaslik">Yeni Kayıt</h3>
   <input id="f_ad" placeholder="Ad / Kayıt adı *">
   <input id="f_yt" placeholder="YouTube adı">
   <input id="f_tel" placeholder="Telefon" inputmode="tel">
-  <input id="f_wp" placeholder="WhatsApp" inputmode="tel">
+  <input id="f_wp" placeholder="WhatsApp kullanıcı adı">
   <input id="f_ep" placeholder="E-posta" type="email">
   <textarea id="f_not" placeholder="Not" rows="2"></textarea>
   <div class="row"><button onclick="kaydet()">Kaydet</button><button class="g" onclick="kayitDlg.close()">Vazgeç</button></div>
@@ -217,11 +278,41 @@ function hataMetni(e){
   if(m.includes('invalid')&&m.includes('email'))return 'Geçerli bir e-posta adresi yazın.';
   return 'İşlem başarısız: '+((e&&e.message)||'');
 }
+async function profilAc(){
+  const {data:{user}}=await sb.auth.getUser(); if(!user)return;
+  $('profilEposta').textContent=user.email||'';
+  const {data,error}=await sb.from('profiller').select('yt_kanal_linki,canli_yayin_linki').eq('id',user.id).maybeSingle();
+  if(error)toast('Profil alanları için veritabanı güncellemesi gerekli (profil.sql).');
+  $('p_kanal').value=(data&&data.yt_kanal_linki)||''; $('p_canli').value=(data&&data.canli_yayin_linki)||'';
+  $('profilDlg').showModal();
+}
+async function profilKaydet(){
+  const {data:{user}}=await sb.auth.getUser(); if(!user)return;
+  const {data,error}=await sb.from('profiller').update({yt_kanal_linki:$('p_kanal').value.trim()||null,canli_yayin_linki:$('p_canli').value.trim()||null}).eq('id',user.id).select('id');
+  if(error){toast('Kaydedilemedi: '+error.message);return}
+  if(!data||!data.length){toast('Profil kaydı bulunamadı');return}
+  toast('Profil kaydedildi');
+}
+async function kopyala(id){
+  const v=$(id).value.trim(); if(!v){toast('Önce linki yazın');return}
+  try{await navigator.clipboard.writeText(v)}catch(e){$(id).select();document.execCommand('copy')}
+  toast('Kopyalandı');
+}
+function paylasWa(id){
+  const v=$(id).value.trim(); if(!v){toast('Önce linki yazın');return}
+  window.open('https://wa.me/?text='+encodeURIComponent(v),'_blank','noopener');
+}
 async function kayitOl(){
   const email=$('eposta').value.trim(), sifre=$('sifre').value;
   if(!email){toast('E-posta adresinizi yazın');return}
   if(sifre.length<6){toast('Şifre en az 6 karakter olmalı');return}
-  const {data,error}=await sb.auth.signUp({email,password:sifre,options:{emailRedirectTo:location.origin+location.pathname}});
+  $('sozOnay').checked=false; $('sozBtn').disabled=true; $('sozDlg').showModal();
+}
+async function kayitTamamla(){
+  const email=$('eposta').value.trim(), sifre=$('sifre').value;
+  if(!$('sozOnay').checked)return;
+  $('sozDlg').close();
+  const {data,error}=await sb.auth.signUp({email,password:sifre,options:{emailRedirectTo:location.origin+location.pathname,data:{sozlesme_kabul:true,sozlesme_surum:'2026-12-23',sozlesme_kabul_tarihi:new Date().toISOString()}}});
   if(error){toast(hataMetni(error));return}
   if(data.session)return;
   if(data.user&&data.user.identities&&data.user.identities.length===0){toast('Bu e-posta zaten kayıtlı. Giriş yapın ya da "Şifremi unuttum"u kullanın.');return}
@@ -321,9 +412,29 @@ const IC_WA='<svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.
 let gorunum='liste'; try{gorunum=localStorage.getItem('gorunum')||'liste'}catch(e){}
 function gorunumDegis(){gorunum=gorunum==='liste'?'kart':'liste';try{localStorage.setItem('gorunum',gorunum)}catch(e){}ciz()}
 const harfi=m=>{const c=(m.ad_soyad||'').trim().charAt(0).toLocaleUpperCase('tr');return /\p{L}/u.test(c)?c:'#'};
+function telGibi(t){return /^[\d\s()+\-]{7,}$/.test(t||'')}
 function eylemHtml(m){
-  const ara=telHref(m.telefon||m.whatsapp), wa=waHref(m.whatsapp||m.telefon);
-  return `<div class="eylem">${ara?`<a class="ey" href="${ara}" onclick="event.stopPropagation()" aria-label="Ara">${IC_TEL}</a>`:''}${wa?`<a class="ey wp" href="${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp">${IC_WA}</a>`:''}</div>`;
+  const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
+  const ara=telHref(no), wa=waHref(no);
+  return `<div class="eylem">${ara?`<button class="ey" onclick="event.stopPropagation();izinAc('tel','${m.id}')" aria-label="Ara">${IC_TEL}</button>`:''}${wa?`<button class="ey wp" onclick="event.stopPropagation();izinAc('wa','${m.id}')" aria-label="WhatsApp">${IC_WA}</button>`:''}</div>`;
+}
+let bekleyen=null;
+function izinAc(tur,id){
+  const m=musteriler.find(x=>x.id===id); if(!m)return;
+  const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
+  bekleyen={tur,href:tur==='wa'?waHref(no):telHref(no)};
+  if(tur==='wa'){
+    $('izinBaslik').textContent="WhatsApp'ı aç";
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> ile WhatsApp sohbeti açılacak.<br><br>Mezat Kayıt, WhatsApp mesajlarınıza erişmez; mesajlarınızı okumaz, göndermez ve saklamaz. Bu izin yalnızca bu işlem için geçerlidir.`;
+  }else{
+    $('izinBaslik').textContent='Aramayı başlat';
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> numarası telefonunuzun arama ekranında açılacak.<br><br>Mezat Kayıt, arama geçmişinize erişmez ve aramaları kaydetmez. Bu izin yalnızca bu işlem için geçerlidir.`;
+  }
+  $('izinDlg').showModal();
+}
+function izinOnay(){
+  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
+  if(b.tur==='wa')window.open(b.href,'_blank','noopener'); else location.href=b.href;
 }
 function satirHtml(m){
   const alt=[m.youtube_adi?'YT: '+esc(m.youtube_adi):'',m.telefon?IC_TELK+esc(m.telefon):''].filter(Boolean).join(' • ');
@@ -336,12 +447,10 @@ function ciz(){
   const q=norm($('ara').value.trim());
   const sonuc=musteriler.filter(m=>!q||norm([m.ad_soyad,m.youtube_adi,m.telefon,m.whatsapp].join(' ')).includes(q)).sort((a,b)=>col.compare(a.ad_soyad||'',b.ad_soyad||''));
   $('sayac').textContent=`${sonuc.length} kayıt` + (q?` (toplam ${musteriler.length})`:'');
-  $('gorBtn').textContent=gorunum==='liste'?'▦ Kart görünümü':'☰ Liste görünümü';
   if(!musteriler.length){$('kartlar').innerHTML='<div class="card bos"><b>Henüz kayıt yok</b><br>İlk kaydı eklemek için "+ Yeni Kayıt" butonuna dokun.</div>';return}
   if(!sonuc.length){$('kartlar').innerHTML=`<div class="card bos">Sonuç bulunamadı.<br><br><button onclick="kayitAc(null,$('ara').value)">"${esc($('ara').value)}" adıyla yeni kayıt ekle</button></div>`;return}
   const goster=sonuc.slice(0,300); let html='';
-  if(gorunum==='kart') html=goster.map(kartHtml).join('');
-  else{ let son=''; goster.forEach(m=>{const hf=harfi(m); if(hf!==son){if(son)html+='</div>';html+=`<div class="grup"><div class="harf">${esc(hf)}</div>`;son=hf} html+=satirHtml(m)}); if(son)html+='</div>'; }
+  html=goster.map(kartHtml).join('');
   $('kartlar').innerHTML=html+(sonuc.length>300?'<p class="m">İlk 300 kayıt gösteriliyor, aramayı daraltın.</p>':'');
 }
 
@@ -359,7 +468,7 @@ async function kaydet(){if(kaydediyor)return;kaydediyor=true;try{await kaydetIc(
 async function kaydetIc(){
   const ad=$('f_ad').value.trim();if(!ad){toast('Ad alanı zorunlu');return}
   const tel=v=>v.replace(/[\s()\-]/g,'')||null;
-  const k={ad_soyad:ad,youtube_adi:$('f_yt').value.trim()||null,telefon:tel($('f_tel').value),whatsapp:tel($('f_wp').value),eposta:$('f_ep').value.trim()||null,not_metni:$('f_not').value.trim()||null};
+  const k={ad_soyad:ad,youtube_adi:$('f_yt').value.trim()||null,telefon:tel($('f_tel').value),whatsapp:$('f_wp').value.trim()||null,eposta:$('f_ep').value.trim()||null,not_metni:$('f_not').value.trim()||null};
   const r=duzen?await sb.from('musteriler').update(k).eq('id',duzen.id):await sb.from('musteriler').insert({...k,mezat_id:mezat.id,kaynak:'canli_yayin'});
   if(r.error){toast(r.error.code==='23505'?'Bu telefon bu mezatta zaten kayıtlı.':'Hata: '+r.error.message);return}
   $('kayitDlg').close();await mezatDegis(mezat.id);toast('Kaydedildi');
@@ -440,7 +549,7 @@ async function vcfOku(inp){
   aktarHazirla(kartlar);
 }
 function aktarHazirla(kartlar){
-  const var_=new Set(); musteriler.forEach(m=>{[m.telefon,m.whatsapp].forEach(t=>{if(anahtar(t))var_.add(anahtar(t))})});
+  const var_=new Set(); musteriler.forEach(m=>{[m.telefon,telGibi(m.whatsapp)?m.whatsapp:''].forEach(t=>{if(anahtar(t))var_.add(anahtar(t))})});
   const gorulen=new Set(); let telsiz=0; aday=[];
   kartlar.forEach(c=>{
     const tel=telNorm(c.tel), key=anahtar(tel);
