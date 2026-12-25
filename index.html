@@ -76,6 +76,7 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}
 /* --- Altın parıltılı tema --- */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 28% at 100% 0%,rgba(212,160,23,.22),transparent 70%),radial-gradient(70% 34% at 0% 100%,rgba(212,160,23,.24),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V235C110 175 250 300 400 195V300Z' fill='%23d4a017' fill-opacity='.10'/%3E%3Cpath d='M0 235C110 175 250 300 400 195' fill='none' stroke='%23e6b83a' stroke-width='2' stroke-opacity='.75'/%3E%3Cpath d='M0 262C120 205 255 295 400 228' fill='none' stroke='%23e6b83a' stroke-width='1.2' stroke-opacity='.45'/%3E%3C/svg%3E") bottom/100% 42% no-repeat}
 .wk{fill:#25d366!important}
+.pill .yt{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:#ff1a1a}
 .ic2{width:18px;height:18px;fill:currentColor;flex:none}
 .hdr{position:relative;padding:14px 12px 16px;background:linear-gradient(180deg,rgba(212,160,23,.14),transparent);border-bottom:1px solid rgba(230,184,58,.45);display:flex;align-items:center;gap:10px;box-shadow:none}
 .hdr img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 16px rgba(212,160,23,.55);flex:none}
@@ -111,13 +112,13 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     <img src="icon-192.png?v=20261221" width="84" height="84" alt="" class="glogo">
     <h1>Mezat Kayıt</h1>
     <p class="gslogan">Canlı yayın müşterilerinizi tek yerde toplayın</p>
-    <div id="girisForm">
-    <input id="eposta" type="email" placeholder="E-posta" autocomplete="email">
-    <input id="sifre" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" onkeydown="if(event.key==='Enter')giris()">
-    <button class="gbtn" onclick="giris()">Giriş Yap</button>
-    <button class="gbtn g2" onclick="kayitOl()">Hesap Oluştur</button>
+    <form id="girisForm" onsubmit="giris();return false">
+    <input id="eposta" name="email" type="email" placeholder="E-posta" autocomplete="username">
+    <input id="sifre" type="password" placeholder="Şifre (en az 6 karakter)" name="password" autocomplete="current-password">
+    <button type="submit" class="gbtn">Giriş Yap</button>
+    <button type="button" class="gbtn g2" onclick="kayitOl()">Hesap Oluştur</button>
     <p class="glinks"><a href="#" onclick="sifreUnuttum();return false">Şifremi unuttum</a><a href="#" onclick="paylas();return false">Uygulamayı paylaş</a></p>
-    </div>
+    </form>
     <div id="postaPanel" class="hide">
       <div style="font-size:46px;margin:6px 0">📬</div>
       <h2 style="margin:4px 0 8px">E-postanızı kontrol edin</h2>
@@ -152,10 +153,16 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     <input type="file" id="vcfDosya" accept=".vcf,text/vcard,text/x-vcard" class="hide" onchange="vcfOku(this)">
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.24-g</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.25-h</p>
   </div>
 </div>
 </div>
+
+<dialog id="bildirimDlg">
+  <h3>Bildirimleri açalım mı?</h3>
+  <p class="m" style="line-height:1.55">Gün içinde kısa hatırlatmalar gönderelim: "Bugün mezat var mı?" gibi. İstediğin zaman telefonunun ayarlarından kapatabilirsin.</p>
+  <div class="row"><button onclick="bildirimIzinVer()">İzin ver</button><button class="g" onclick="bildirimSonra()">Şimdi değil</button></div>
+</dialog>
 
 <dialog id="sozDlg">
   <h3>Üyelik Sözleşmesi</h3>
@@ -188,23 +195,21 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
   <div class="prow"><input id="p_kanal" autocomplete="off" placeholder="https://youtube.com/@kanaliniz" inputmode="url"><button class="g kop" onclick="kopyala('p_kanal')" aria-label="Kopyala"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button><button class="ey wp" onclick="paylasWa('p_kanal')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
   <label class="m">Canlı yayın linki</label>
   <div class="prow"><input id="p_canli" autocomplete="off" placeholder="https://youtube.com/live/..." inputmode="url"><button class="g kop" onclick="kopyala('p_canli')" aria-label="Kopyala"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button><button class="ey wp" onclick="paylasWa('p_canli')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
-  <div style="border-top:1px solid rgba(212,160,23,.25);margin:14px 0 4px"></div>
-  <label class="m">Bildirimler</label>
-  <p class="m" id="bildirimMetin" style="margin:4px 0 8px"></p>
-  <button class="g" id="bildirimBtn" onclick="bildirimDegis()" style="width:100%"></button>
   <div class="row" style="margin-top:10px"><button onclick="profilKaydet()">Kaydet</button><button class="g" onclick="profilDlg.close()">Kapat</button></div>
 </dialog>
 
 <dialog id="kayitDlg">
   <h3 id="kayitBaslik">Yeni Kayıt</h3>
+  <form autocomplete="off" onsubmit="return false">
   <input id="f_ad" name="k_f_ad" autocomplete="off" placeholder="Ad / Kayıt adı *">
   <input id="f_yt" name="k_f_yt" autocomplete="off" placeholder="YouTube adı">
   <input id="f_tel" name="k_f_tel" autocomplete="off" placeholder="Telefon" inputmode="tel">
-  <input id="f_wp" name="wa_adi" type="text" placeholder="WhatsApp kullanıcı adı" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')">
+  <input id="f_wp" name="wa_adi" type="text" placeholder="WhatsApp adı" data-lpignore="true" data-form-type="other" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')">
   <input id="f_ep" name="k_f_ep" autocomplete="off" placeholder="E-posta" type="email">
   <textarea id="f_not" placeholder="Not" rows="2"></textarea>
   <div class="row"><button onclick="kaydet()">Kaydet</button><button class="g" onclick="kayitDlg.close()">Vazgeç</button></div>
   <button class="r hide" id="silBtn" onclick="sil()" style="margin-top:8px">Kaydı Sil</button>
+  </form>
 </dialog>
 
 <dialog id="ekipDlg">
@@ -285,42 +290,26 @@ function hataMetni(e){
 }
 const VAPID_PUBLIC='BPdbpsgg5l0VmVAWFaOnUdWcZ3F-s2STftFNCyHb9aokan8GlDNEqgOZB4Q7LNRq8mxAdPlRAcrZ1HugBaQBDCA';
 function b64u(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
-async function bildirimDurum(){
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return null;
-  const reg=await navigator.serviceWorker.getRegistration(); const s=reg&&await reg.pushManager.getSubscription();
-  return !!s&&Notification.permission==='granted';
+async function bildirimAbone(){
+  const reg=await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const sub=(await reg.pushManager.getSubscription())||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)}));
+  const j=sub.toJSON();
+  const {error}=await sb.from('push_abonelikleri').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
+  if(error&&error.code!=='23505')console.warn(error.message);
 }
-async function bildirimGuncelle(){
-  const d=await bildirimDurum();
-  if(d===null){$('bildirimMetin').textContent="Bu cihaz bildirimi desteklemiyor. iPhone'da önce siteyi ana ekrana ekleyin.";$('bildirimBtn').classList.add('hide');return}
-  $('bildirimBtn').classList.remove('hide');
-  $('bildirimMetin').textContent=d?'Bildirimler açık: günde iki kez (12:00 ve 19:00) hatırlatma alırsınız.':'Günlük hatırlatmalar alın: "Bugün mezat var mı?", "Yeni müşteri kayıt edecek misin?"';
-  $('bildirimBtn').textContent=d?'Bildirimleri kapat':'Bildirimleri aç';
-}
-async function bildirimDegis(){
+async function bildirimBaslat(){
   try{
-    const reg=await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
-    const mevcut=await reg.pushManager.getSubscription();
-    if(mevcut&&Notification.permission==='granted'){
-      await sb.from('push_abonelikleri').delete().eq('endpoint',mevcut.endpoint); await mevcut.unsubscribe(); toast('Bildirimler kapatıldı');
-    }else{
-      const izin=await Notification.requestPermission(); if(izin!=='granted'){toast('Bildirim izni verilmedi');return}
-      const sub=mevcut||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
-      const j=sub.toJSON();
-      const {error}=await sb.from('push_abonelikleri').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
-      if(error&&error.code!=='23505'){toast('Kaydedilemedi: '+error.message);return}
-      toast('Bildirimler açıldı');
-    }
-  }catch(e){toast('Bildirim hatası: '+e.message)}
-  bildirimGuncelle();
-}
-async function bildirimSenkron(){
-  try{
-    if(!('serviceWorker' in navigator)||!('Notification' in window)||Notification.permission!=='granted')return;
-    const reg=await navigator.serviceWorker.getRegistration(); const s=reg&&await reg.pushManager.getSubscription(); if(!s)return;
-    const j=s.toJSON(); await sb.from('push_abonelikleri').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
+    if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
+    if(Notification.permission==='granted'){await bildirimAbone();return}
+    if(Notification.permission==='default'&&!localStorage.getItem('bildirimSoruldu'))$('bildirimDlg').showModal();
   }catch(e){}
 }
+async function bildirimIzinVer(){
+  $('bildirimDlg').close(); try{localStorage.setItem('bildirimSoruldu','1')}catch(e){}
+  try{const izin=await Notification.requestPermission(); if(izin==='granted'){await bildirimAbone();toast('Bildirimler açıldı')}}
+  catch(e){toast('Bildirim açılamadı: '+e.message)}
+}
+function bildirimSonra(){$('bildirimDlg').close();try{localStorage.setItem('bildirimSoruldu','1')}catch(e){}}
 async function profilAc(){
   const {data:{user}}=await sb.auth.getUser(); if(!user)return;
   $('profilEposta').textContent=user.email||'';
@@ -328,7 +317,6 @@ async function profilAc(){
   if(error)toast('Profil alanları için veritabanı güncellemesi gerekli (profil.sql).');
   $('p_kanal').value=(data&&data.yt_kanal_linki)||''; $('p_canli').value=(data&&data.canli_yayin_linki)||'';
   $('profilDlg').showModal();
-  bildirimGuncelle();
 }
 async function profilKaydet(){
   const {data:{user}}=await sb.auth.getUser(); if(!user)return;
@@ -414,7 +402,7 @@ function goster(s){
   $('auth').classList.toggle('hide', !!s);
   $('app').classList.toggle('hide', !s);$('hdr').classList.toggle('hide', !s);
   const uid=s&&s.user?s.user.id:null;
-  if(uid){ $('postaPanel').classList.add('hide');$('girisForm').classList.remove('hide'); if(uid!==aktifUid){aktifUid=uid;mezatlariYukle();bildirimSenkron();} }
+  if(uid){ $('postaPanel').classList.add('hide');$('girisForm').classList.remove('hide'); if(uid!==aktifUid){aktifUid=uid;mezatlariYukle();setTimeout(bildirimBaslat,1500);} }
   else {aktifUid=null;mezat=null;musteriler=[];}
 }
 
@@ -452,6 +440,7 @@ function waHref(t){
 const col=new Intl.Collator('tr',{sensitivity:'base',numeric:true});
 const IC_TEL='<svg class="ic" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
 const IC_TELK='<svg class="ik" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
+const IC_YT='<svg class="yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
 const IC_WAK='<svg class="ik wk" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 const IC_WA='<svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 let gorunum='liste'; try{gorunum=localStorage.getItem('gorunum')||'liste'}catch(e){}
@@ -486,7 +475,7 @@ function satirHtml(m){
   return `<div class="sat" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><b class="ad2">${esc(m.ad_soyad)}</b>${alt?`<div class="alt">${alt}</div>`:''}</div>${eylemHtml(m)}</div>`;
 }
 function kartHtml(m){
-  return `<div class="card mk" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><b class="ad">${esc(m.ad_soyad)}</b>${m.youtube_adi?`<div><span class="pill">YT: ${esc(m.youtube_adi)}</span></div>`:''}${m.telefon?`<div class="m">${IC_TELK}${esc(m.telefon)}</div>`:''}${m.whatsapp&&m.whatsapp!==m.telefon?`<div class="m">${IC_WAK}${esc(m.whatsapp)}</div>`:''}${m.not_metni?`<div class="m">${esc(m.not_metni)}</div>`:''}</div>${eylemHtml(m)}</div>`;
+  return `<div class="card mk" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><b class="ad">${esc(m.ad_soyad)}</b>${m.youtube_adi?`<div><span class="pill">${IC_YT}${esc(m.youtube_adi)}</span></div>`:''}${m.telefon?`<div class="m">${IC_TELK}${esc(m.telefon)}</div>`:''}${m.whatsapp&&m.whatsapp!==m.telefon?`<div class="m">${IC_WAK}${esc(m.whatsapp)}</div>`:''}${m.not_metni?`<div class="m">${esc(m.not_metni)}</div>`:''}</div>${eylemHtml(m)}</div>`;
 }
 function ciz(){
   const q=norm($('ara').value.trim());
