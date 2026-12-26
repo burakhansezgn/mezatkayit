@@ -148,12 +148,10 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     <div class="row imp" style="margin:4px 0">
       <button class="g hide" id="seciciBtn" onclick="rehberSec()"><svg class="ic2" viewBox="0 0 24 24"><path d="M20 0H4v2h16V0zM4 24h16v-2H4v2zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25s-1.01 2.25-2.25 2.25S9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/></svg>Rehberden Seç</button>
       <button class="g hide" id="yapistirBtn" onclick="$('yapDlg').showModal()"><svg class="ic2" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>Liste Yapıştır</button>
-      <button class="g hide" id="aktarBtn" onclick="$('vcfDosya').click()"><svg class="ic2" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>.vcf Dosyası</button>
     </div>
-    <input type="file" id="vcfDosya" accept=".vcf,text/vcard,text/x-vcard" class="hide" onchange="vcfOku(this)">
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.25-h</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.26-i</p>
   </div>
 </div>
 </div>
@@ -225,6 +223,13 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
   <h3>Yeni Şifre</h3>
   <input id="yeniSifre" type="password" placeholder="Yeni şifre (en az 6 karakter)">
   <div class="row"><button onclick="sifreKaydet()">Şifreyi Kaydet</button></div>
+</dialog>
+
+<dialog id="iphoneDlg">
+  <h3>Rehberden Seç bu cihazda çalışmıyor</h3>
+  <p class="m" style="line-height:1.55;margin-top:0">iPhone'daki Safari, web uygulamalarının rehbere erişmesine izin vermiyor. Bu Apple'ın kısıtı, uygulamadan kaynaklanmıyor. Android telefonlarda bu buton rehberi doğrudan açar.</p>
+  <p class="m" style="line-height:1.55">iPhone'da <b>Liste Yapıştır</b>'ı kullanabilir ya da <b>Yeni Kayıt</b> ile kişileri tek tek ekleyebilirsin.</p>
+  <div class="row"><button onclick="iphoneDlg.close();$('yapDlg').showModal()">Liste Yapıştır'ı aç</button><button class="g" onclick="iphoneDlg.close()">Kapat</button></div>
 </dialog>
 
 <dialog id="yapDlg">
@@ -419,7 +424,7 @@ async function mezatlariYukle(secili){
 let yukSira=0;
 async function mezatDegis(id){
   const x=mezatlar.find(m=>m.mezatlar.id===id);mezat=x.mezatlar;rol=x.rol;
-  $('ekipBtn').classList.toggle('hide',rol!=='sahip');$('aktarBtn').classList.remove('hide');$('yapistirBtn').classList.remove('hide');$('seciciBtn').classList.toggle('hide',!('contacts' in navigator));
+  $('ekipBtn').classList.toggle('hide',rol!=='sahip');$('yapistirBtn').classList.remove('hide');$('seciciBtn').classList.remove('hide');
   musteriler=[];const sira=++yukSira;let liste=[],bas=0;
   while(true){
     const {data,error}=await sb.from('musteriler').select('*').eq('mezat_id',id).order('olusturma_tarihi',{ascending:false}).range(bas,bas+999);
@@ -549,39 +554,6 @@ function telNorm(t){
   if(r.length===10&&r[0]==='5')return '0'+r;
   return d;
 }
-function qpCoz(s){
-  const b=[];
-  for(let i=0;i<s.length;i++){
-    if(s[i]==='='&&/^[0-9A-F]{2}$/i.test(s.substr(i+1,2))){b.push(parseInt(s.substr(i+1,2),16));i+=2}
-    else b.push(s.charCodeAt(i)&255);
-  }
-  return new TextDecoder('utf-8').decode(new Uint8Array(b));
-}
-function vcfCoz(t){
-  t=t.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');
-  const L=t.split('\n'), out=[]; let k=null;
-  for(let i=0;i<L.length;i++){
-    let s=L[i];
-    while(/QUOTED-PRINTABLE/i.test(s.split(':')[0])&&s.endsWith('=')&&i+1<L.length){s=s.slice(0,-1)+L[++i]}
-    const u=s.toUpperCase();
-    if(u.startsWith('BEGIN:VCARD')){k={ad:'',n:'',tel:''};continue}
-    if(u.startsWith('END:VCARD')){if(k)out.push({ad:k.ad||k.n,tel:k.tel});k=null;continue}
-    if(!k)continue;
-    const c=s.indexOf(':'); if(c<0)continue;
-    const baslik=s.slice(0,c).toUpperCase(); let v=s.slice(c+1);
-    const alan=baslik.split(';')[0].replace(/^ITEM\d+\./,'');
-    if(baslik.includes('QUOTED-PRINTABLE'))v=qpCoz(v);
-    if(alan==='FN'&&!k.ad)k.ad=v.trim();
-    else if(alan==='N'&&!k.n){const p=v.split(';');k.n=((p[1]||'')+' '+(p[0]||'')).trim()}
-    else if(alan==='TEL'&&!k.tel)k.tel=v.trim();
-  }
-  return out;
-}
-async function vcfOku(inp){
-  const f=inp.files[0]; if(!f)return;
-  const kartlar=vcfCoz(await f.text()); inp.value='';
-  aktarHazirla(kartlar);
-}
 function aktarHazirla(kartlar){
   const var_=new Set(); musteriler.forEach(m=>{[m.telefon,telGibi(m.whatsapp)?m.whatsapp:''].forEach(t=>{if(anahtar(t))var_.add(anahtar(t))})});
   const gorulen=new Set(); let telsiz=0; aday=[];
@@ -606,6 +578,7 @@ function aktarOzet(){
 }
 function aktarHepsi(d){aday.forEach(a=>{if(!a.var)a.sec=d});aktarCiz()}
 async function rehberSec(){
+  if(!('contacts' in navigator)){$('iphoneDlg').showModal();return}
   try{
     const r=await navigator.contacts.select(['name','tel'],{multiple:true});
     if(!r.length)return;
