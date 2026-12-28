@@ -163,7 +163,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     </div>
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.27-j</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.28-a</p>
   </div>
 </div>
 </div>
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
   <p><b>3. Roller.</b> Mezatçı, kendi mezatının yöneticisidir ve moderatör ekleyip çıkarabilir. Moderatör, yalnızca yetkilendirildiği mezatın kayıtlarını görür ve yönetir.</p>
   <p><b>4. Kişisel veriler.</b> Üye, Uygulamaya girdiği müşteri bilgilerinden (ad, telefon, YouTube ve WhatsApp kullanıcı adı vb.) veri sorumlusu olarak kendisi sorumludur. 6698 sayılı Kişisel Verilerin Korunması Kanunu ve ilgili mevzuata uygun hareket etmeyi, ilgili kişileri gerekli şekilde bilgilendirmeyi ve verileri hukuka uygun işlemeyi kabul eder. Hizmet sağlayıcı bu verileri yalnızca hizmetin sunulması için barındırır ve mezatlar arasında ayrı tutar.</p>
   <p><b>5. Kullanım kuralları.</b> Uygulama hukuka aykırı amaçlarla, istenmeyen toplu mesaj göndermek için veya sistemin güvenliğini bozacak şekilde kullanılamaz.</p>
-  <p><b>6. Arama ve WhatsApp.</b> Uygulama, arama ve WhatsApp işlemlerini yalnızca Üye'nin her seferinde verdiği onayla ve cihazın kendi uygulamaları üzerinden başlatır; mesaj veya arama içeriklerine erişmez.</p>
+  <p><b>6. Arama ve WhatsApp.</b> Uygulama, arama ve WhatsApp işlemlerini yalnızca Üye'nin talebiyle ve cihazın kendi uygulamaları üzerinden başlatır; mesaj veya arama içeriklerine erişmez.</p>
   <p><b>7. Fikri mülkiyet.</b> Uygulamanın adı, logosu, tasarımı ve yazılımı hizmet sağlayıcıya aittir; izinsiz kopyalanamaz ve taklit edilemez.</p>
   <p><b>8. Hizmet ve sorumluluk.</b> Hizmet "olduğu gibi" sunulur, kesintisiz çalışacağı garanti edilmez. Verilerin yedeğini almak Üye'nin sorumluluğundadır. Yasal sınırlar saklıdır.</p>
   <p><b>9. Fesih.</b> Üye, hesabının kapatılmasını talep edebilir. Kuralların ihlalinde hesap askıya alınabilir veya kapatılabilir.</p>
@@ -190,13 +190,6 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
   </div>
   <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="sozOnay" onchange="$('sozBtn').disabled=!this.checked" style="width:auto;margin:3px 0 0"><span>Üyelik sözleşmesini okudum ve kabul ediyorum.</span></label>
   <div class="row"><button id="sozBtn" onclick="kayitTamamla()" disabled>Kabul Et ve Hesap Oluştur</button><button class="g" onclick="sozDlg.close()">Vazgeç</button></div>
-</dialog>
-
-<dialog id="izinDlg">
-  <h3 id="izinBaslik"></h3>
-  <p id="izinMetin" class="m" style="line-height:1.55"></p>
-  <button class="g hide" id="izinKargoBtn" onclick="izinKargo()" style="width:100%;margin:0 0 8px">Kargo mesajıyla aç</button>
-  <div class="row"><button onclick="izinOnay()">İzin ver ve aç</button><button class="g" onclick="izinDlg.close()">Vazgeç</button></div>
 </dialog>
 
 <div class="wrap hide" id="profilSayfa">
@@ -214,7 +207,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     <textarea id="kargoMetin" rows="4" oninput="kargoKaydet()"></textarea>
     <div class="prow"><button class="g" style="flex:1" onclick="kopyala('kargoMetin')"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Kopyala</button><button class="ey wp" onclick="paylasWa('kargoMetin')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
     <button class="g" onclick="kargoSifirla()" style="width:100%;margin-top:8px">Varsayılan mesaja dön</button>
-    <p class="m" style="margin:10px 0 0;font-size:13px">Mesaj sadece bu telefonda saklanır. Müşteri kartındaki WhatsApp düğmesinde "Kargo mesajıyla aç" seçeneği de bu metni kullanır.</p>
+    <p class="m" style="margin:10px 0 0;font-size:13px">Mesaj sadece bu telefonda saklanır. WhatsApp simgesine basınca doğrudan mesajla WhatsApp açılır.</p>
   </div>
 </div>
 
@@ -354,7 +347,7 @@ async function profilYukle(){
   if(error)toast('Profil alanları için veritabanı güncellemesi gerekli (profil.sql).');
   $('p_kanal').value=(data&&data.yt_kanal_linki)||''; $('p_canli').value=(data&&data.canli_yayin_linki)||'';
 }
-const KARGO_VARSAYILAN='Merhaba, kargonuz kargoya verildi. Gün içinde SMS ile bilgilendirileceksiniz. İyi günler dileriz 🙏';
+const KARGO_VARSAYILAN='Merhaba, ürününüz kargoya verildi. Gün içinde SMS ile bilgilendirileceksiniz. İyi günler dileriz 🙏';
 function kargoMetni(){try{const v=localStorage.getItem('kargoMesaji');if(v&&v.trim())return v}catch(e){}return KARGO_VARSAYILAN}
 function kargoKaydet(){try{localStorage.setItem('kargoMesaji',$('kargoMetin').value)}catch(e){}}
 function kargoSifirla(){$('kargoMetin').value=KARGO_VARSAYILAN;kargoKaydet();toast('Varsayılan mesaj geri geldi')}
@@ -378,7 +371,7 @@ async function kopyala(id){
   toast('Kopyalandı');
 }
 function paylasWa(id){
-  const v=$(id).value.trim(); if(!v){toast('Önce linki yazın');return}
+  const v=$(id).value.trim(); if(!v){toast('Önce mesaj veya link yazın');return}
   window.open('https://wa.me/?text='+encodeURIComponent(v),'_blank','noopener');
 }
 async function kayitOl(){
@@ -498,30 +491,7 @@ function telGibi(t){return /^[\d\s()+\-]{7,}$/.test(t||'')}
 function eylemHtml(m){
   const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
   const ara=telHref(no), wa=waHref(no);
-  return `<div class="eylem">${ara?`<button class="ey" onclick="event.stopPropagation();izinAc('tel','${m.id}')" aria-label="Ara">${IC_TEL}</button>`:''}${wa?`<button class="ey wp" onclick="event.stopPropagation();izinAc('wa','${m.id}')" aria-label="WhatsApp">${IC_WA}</button>`:''}</div>`;
-}
-let bekleyen=null;
-function izinAc(tur,id){
-  const m=musteriler.find(x=>x.id===id); if(!m)return;
-  $('izinKargoBtn').classList.toggle('hide',tur!=='wa');
-  const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
-  bekleyen={tur,href:tur==='wa'?waHref(no):telHref(no)};
-  if(tur==='wa'){
-    $('izinBaslik').textContent="WhatsApp'ı aç";
-    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> ile WhatsApp sohbeti açılacak.<br><br>Mezat Kayıt, WhatsApp mesajlarınıza erişmez; mesajlarınızı okumaz, göndermez ve saklamaz. Bu izin yalnızca bu işlem için geçerlidir.`;
-  }else{
-    $('izinBaslik').textContent='Aramayı başlat';
-    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> numarası telefonunuzun arama ekranında açılacak.<br><br>Mezat Kayıt, arama geçmişinize erişmez ve aramaları kaydetmez. Bu izin yalnızca bu işlem için geçerlidir.`;
-  }
-  $('izinDlg').showModal();
-}
-function izinKargo(){
-  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
-  window.open(b.href+'?text='+encodeURIComponent(kargoMetni()),'_blank','noopener');
-}
-function izinOnay(){
-  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
-  if(b.tur==='wa')window.open(b.href,'_blank','noopener'); else location.href=b.href;
+  return `<div class="eylem">${ara?`<a class="ey" href="${esc(ara)}" onclick="event.stopPropagation()" aria-label="Ara">${IC_TEL}</a>`:''}${wa?`<a class="ey wp" href="${esc(wa)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp">${IC_WA}</a>`:''}</div>`;
 }
 function satirHtml(m){
   const alt=[m.youtube_adi?'YT: '+esc(m.youtube_adi):'',m.telefon?IC_TELK+esc(m.telefon):''].filter(Boolean).join(' • ');
