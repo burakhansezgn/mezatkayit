@@ -52,6 +52,9 @@ button:disabled{opacity:.5;cursor:default}
 .sat .alt{font-size:13px;color:#9aa3b2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gtelif{color:#ffffff88;font-size:12px;margin:8px 0 0;text-align:center;line-height:1.5}.pill{display:inline-block;background:rgba(212,160,23,0.15);color:#f3cf63;border:1px solid rgba(212,160,23,0.35);border-radius:20px;padding:1px 9px;font-size:12px;margin-left:6px}
 .imp button{padding:7px 10px;font-size:13px}
+.telkop{display:inline-flex;align-items:center;cursor:pointer;padding:1px 4px 1px 0;border-radius:4px}
+.telkop:active{background:rgba(230,184,58,.18)}
+.bugun{display:inline-block;background:rgba(46,204,113,.16);color:#2ecc71;border:1px solid rgba(46,204,113,.45);border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;flex:none}
 
 #auth{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#272011 0%,#0b0d12 62%,#06070a 100%);overflow:auto}
 .gbox{background:#12161e;color:#f3f4f6;border:1px solid rgba(212,160,23,0.32);border-radius:20px;padding:26px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.65)}
@@ -163,7 +166,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     </div>
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.28-a</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.28-b</p>
   </div>
 </div>
 </div>
@@ -206,8 +209,9 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     <p class="m" style="margin:0 0 8px">Müşterilere göndereceğin hazır mesaj. WhatsApp simgesine basınca kişiyi seçip gönderebilirsin.</p>
     <textarea id="kargoMetin" rows="4" oninput="kargoKaydet()"></textarea>
     <div class="prow"><button class="g" style="flex:1" onclick="kopyala('kargoMetin')"><svg class="ic2" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Kopyala</button><button class="ey wp" onclick="paylasWa('kargoMetin')" aria-label="WhatsApp'ta paylaş"><svg class="ic" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></div>
+    <button onclick="kargoHesabaKaydet()" style="width:100%;margin-top:8px">Kargo mesajını hesaba kaydet</button>
     <button class="g" onclick="kargoSifirla()" style="width:100%;margin-top:8px">Varsayılan mesaja dön</button>
-    <p class="m" style="margin:10px 0 0;font-size:13px">Mesaj sadece bu telefonda saklanır. WhatsApp simgesine basınca doğrudan mesajla WhatsApp açılır.</p>
+    <p class="m" style="margin:10px 0 0;font-size:13px">WhatsApp simgesine basınca doğrudan mesajla WhatsApp açılır. Hesaba kaydettiğinde diğer cihazlarından da aynı mesaj gelir.</p>
   </div>
 </div>
 
@@ -331,7 +335,7 @@ async function bildirimIzinVer(){
   catch(e){toast('Bildirim açılamadı: '+e.message)}
 }
 function bildirimSonra(){$('bildirimDlg').close();try{localStorage.setItem('bildirimSoruldu','1')}catch(e){}}
-let profilAcik=false;
+let profilAcik=false, kargoSutunVar=false;
 function profilAc(){
   if(profilAcik)return; profilAcik=true; history.pushState({profil:1},'');
   $('app').classList.add('hide'); $('profilSayfa').classList.remove('hide'); window.scrollTo(0,0);
@@ -343,6 +347,18 @@ window.addEventListener('popstate',()=>{if(profilAcik)profilKapat()});
 async function profilYukle(){
   const {data:{user}}=await sb.auth.getUser(); if(!user)return;
   $('profilEposta').textContent=user.email||'';
+  const r=await sb.from('profiller').select('yt_kanal_linki,canli_yayin_linki,kargo_mesaji').eq('id',user.id).maybeSingle();
+  if(!r.error){
+    kargoSutunVar=true;
+    const data=r.data||{};
+    $('p_kanal').value=data.yt_kanal_linki||''; $('p_canli').value=data.canli_yayin_linki||'';
+    if(data.kargo_mesaji&&data.kargo_mesaji.trim()){
+      $('kargoMetin').value=data.kargo_mesaji;
+      try{localStorage.setItem('kargoMesaji',data.kargo_mesaji)}catch(e){}
+    }
+    return;
+  }
+  kargoSutunVar=false;
   const {data,error}=await sb.from('profiller').select('yt_kanal_linki,canli_yayin_linki').eq('id',user.id).maybeSingle();
   if(error)toast('Profil alanları için veritabanı güncellemesi gerekli (profil.sql).');
   $('p_kanal').value=(data&&data.yt_kanal_linki)||''; $('p_canli').value=(data&&data.canli_yayin_linki)||'';
@@ -350,6 +366,14 @@ async function profilYukle(){
 const KARGO_VARSAYILAN='Merhaba, ürününüz kargoya verildi. Gün içinde SMS ile bilgilendirileceksiniz. İyi günler dileriz 🙏';
 function kargoMetni(){try{const v=localStorage.getItem('kargoMesaji');if(v&&v.trim())return v}catch(e){}return KARGO_VARSAYILAN}
 function kargoKaydet(){try{localStorage.setItem('kargoMesaji',$('kargoMetin').value)}catch(e){}}
+async function kargoHesabaKaydet(){
+  const v=$('kargoMetin').value.trim()||KARGO_VARSAYILAN;
+  kargoKaydet();
+  const {data:{user}}=await sb.auth.getUser(); if(!user)return;
+  const {error}=await sb.from('profiller').update({kargo_mesaji:v}).eq('id',user.id);
+  if(error){toast('Hesaba kaydetmek için veritabanı SQL güncellemesi gerekli.');return}
+  kargoSutunVar=true; toast('Kargo mesajı hesaba kaydedildi');
+}
 function kargoSifirla(){$('kargoMetin').value=KARGO_VARSAYILAN;kargoKaydet();toast('Varsayılan mesaj geri geldi')}
 const DURUMLAR=[{k:'yeni',ad:'Yeni',tam:'Yeni müşteri',p:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'},{k:'guvenli',ad:'Güvenli',tam:'Güvenli müşteri',p:'M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z'},{k:'vip',ad:'VIP',tam:'VIP müşteri',p:'M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8zm2.2 12h13.6v2H5.2z'},{k:'riskli',ad:'Riskli',tam:'Dikkat: riskli müşteri',p:'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'}];
 let durumVar=false, secilenDurum=null;
@@ -360,7 +384,9 @@ function durumCiz(){$('durumChips').innerHTML=DURUMLAR.map(x=>`<button type="but
 function durumSec(k){secilenDurum=secilenDurum===k?null:k;durumCiz()}
 async function profilKaydet(){
   const {data:{user}}=await sb.auth.getUser(); if(!user)return;
-  const {data,error}=await sb.from('profiller').update({yt_kanal_linki:$('p_kanal').value.trim()||null,canli_yayin_linki:$('p_canli').value.trim()||null}).eq('id',user.id).select('id');
+  const g={yt_kanal_linki:$('p_kanal').value.trim()||null,canli_yayin_linki:$('p_canli').value.trim()||null};
+  if(kargoSutunVar)g.kargo_mesaji=$('kargoMetin').value.trim()||null;
+  const {data,error}=await sb.from('profiller').update(g).eq('id',user.id).select('id');
   if(error){toast('Kaydedilemedi: '+error.message);return}
   if(!data||!data.length){toast('Profil kaydı bulunamadı');return}
   toast('Profil kaydedildi');
@@ -369,6 +395,16 @@ async function kopyala(id){
   const v=$(id).value.trim(); if(!v){toast('Önce linki yazın');return}
   try{await navigator.clipboard.writeText(v)}catch(e){$(id).select();document.execCommand('copy')}
   toast('Kopyalandı');
+}
+async function numaraKopyala(t){
+  const v=(t||'').trim(); if(!v)return;
+  try{await navigator.clipboard.writeText(v)}catch(e){const a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  toast('Numara kopyalandı');
+}
+function bugunMu(iso){
+  if(!iso)return false;
+  const d=new Date(iso), b=new Date();
+  return d.getFullYear()===b.getFullYear()&&d.getMonth()===b.getMonth()&&d.getDate()===b.getDate();
 }
 function paylasWa(id){
   const v=$(id).value.trim(); if(!v){toast('Önce mesaj veya link yazın');return}
@@ -498,7 +534,8 @@ function satirHtml(m){
   return `<div class="sat" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><b class="ad2">${esc(m.ad_soyad)}</b>${alt?`<div class="alt">${alt}</div>`:''}</div>${eylemHtml(m)}</div>`;
 }
 function kartHtml(m){
-  return `<div class="card mk" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><div class="adsat"><b class="ad">${esc(m.ad_soyad)}</b>${rozetHtml(m.durum)}</div>${m.youtube_adi?`<div><span class="pill">${IC_YT}${esc(m.youtube_adi)}</span></div>`:''}${m.telefon?`<div class="m">${IC_TELK}${esc(m.telefon)}</div>`:''}${m.whatsapp&&m.whatsapp!==m.telefon?`<div class="m">${IC_WAK}${esc(m.whatsapp)}</div>`:''}${m.not_metni?`<div class="m">${esc(m.not_metni)}</div>`:''}</div>${eylemHtml(m)}</div>`;
+  const bg=bugunMu(m.olusturma_tarihi)?'<span class="bugun">Bugün</span>':'';
+  return `<div class="card mk" onclick="kayitAc('${m.id}')"><div class="av">${esc((m.ad_soyad||'?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="mb"><div class="adsat"><b class="ad">${esc(m.ad_soyad)}</b>${rozetHtml(m.durum)}${bg}</div>${m.youtube_adi?`<div><span class="pill">${IC_YT}${esc(m.youtube_adi)}</span></div>`:''}${m.telefon?`<div class="m"><span class="telkop" onclick="event.stopPropagation();numaraKopyala('${esc(m.telefon)}')" title="Kopyalamak için dokun">${IC_TELK}${esc(m.telefon)}</span></div>`:''}${m.whatsapp&&m.whatsapp!==m.telefon?`<div class="m">${IC_WAK}${esc(m.whatsapp)}</div>`:''}${m.not_metni?`<div class="m">${esc(m.not_metni)}</div>`:''}</div>${eylemHtml(m)}</div>`;
 }
 function ciz(){
   const q=norm($('ara').value.trim());
