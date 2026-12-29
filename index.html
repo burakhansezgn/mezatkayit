@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     </div>
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.28-d</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.29-e</p>
   </div>
 </div>
 </div>
@@ -241,6 +241,13 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
   <h3>Yeni Şifre</h3>
   <input id="yeniSifre" type="password" placeholder="Yeni şifre (en az 6 karakter)">
   <div class="row"><button onclick="sifreKaydet()">Şifreyi Kaydet</button></div>
+</dialog>
+
+<dialog id="izinDlg">
+  <h3 id="izinBaslik"></h3>
+  <p id="izinMetin" class="m" style="line-height:1.55"></p>
+  <button class="g hide" id="izinKargoBtn" onclick="izinKargo()" style="width:100%;margin:0 0 8px">Kargo mesajıyla aç</button>
+  <div class="row"><button onclick="izinOnay()">İzin ver ve aç</button><button class="g" onclick="izinDlg.close()">Vazgeç</button></div>
 </dialog>
 
 <dialog id="iphoneDlg">
@@ -520,7 +527,30 @@ function telGibi(t){return /^[\d\s()+\-]{7,}$/.test(t||'')}
 function eylemHtml(m){
   const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
   const ara=telHref(no), wa=waHref(no);
-  return `<div class="eylem">${ara?`<a class="ey" href="${esc(ara)}" onclick="event.stopPropagation()" aria-label="Ara">${IC_TEL}</a>`:''}${wa?`<a class="ey wp" href="${esc(wa)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp">${IC_WA}</a>`:''}</div>`;
+  return `<div class="eylem">${ara?`<button class="ey" onclick="event.stopPropagation();izinAc('tel','${m.id}')" aria-label="Ara">${IC_TEL}</button>`:''}${wa?`<button class="ey wp" onclick="event.stopPropagation();izinAc('wa','${m.id}')" aria-label="WhatsApp">${IC_WA}</button>`:''}</div>`;
+}
+let bekleyen=null;
+function izinAc(tur,id){
+  const m=musteriler.find(x=>x.id===id); if(!m)return;
+  $('izinKargoBtn').classList.toggle('hide',tur!=='wa');
+  const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
+  bekleyen={tur,href:tur==='wa'?waHref(no):telHref(no)};
+  if(tur==='wa'){
+    $('izinBaslik').textContent="WhatsApp'ı aç";
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> ile WhatsApp sohbeti açılacak.<br><br>Mezat Kayıt, WhatsApp mesajlarınıza erişmez; mesajlarınızı okumaz, göndermez ve saklamaz. Bu izin yalnızca bu işlem için geçerlidir.`;
+  }else{
+    $('izinBaslik').textContent='Aramayı başlat';
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> numarası telefonunuzun arama ekranında açılacak.<br><br>Mezat Kayıt, arama geçmişinize erişmez ve aramaları kaydetmez. Bu izin yalnızca bu işlem için geçerlidir.`;
+  }
+  $('izinDlg').showModal();
+}
+function izinKargo(){
+  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
+  window.open(b.href+'?text='+encodeURIComponent(kargoMetni()),'_blank','noopener');
+}
+function izinOnay(){
+  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
+  if(b.tur==='wa')window.open(b.href,'_blank','noopener'); else location.href=b.href;
 }
 function satirHtml(m){
   const alt=[m.youtube_adi?'YT: '+esc(m.youtube_adi):'',m.telefon?IC_TELK+esc(m.telefon):''].filter(Boolean).join(' • ');
