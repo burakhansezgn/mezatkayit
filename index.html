@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
     </div>
     <p class="m" id="sayac" style="margin:6px 0"></p>
     <div id="kartlar"></div>
-    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.29-e</p>
+    <p class="m" style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Sürüm 2026.12.31-f</p>
   </div>
 </div>
 </div>
@@ -246,7 +246,6 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
 <dialog id="izinDlg">
   <h3 id="izinBaslik"></h3>
   <p id="izinMetin" class="m" style="line-height:1.55"></p>
-  <button class="g hide" id="izinKargoBtn" onclick="izinKargo()" style="width:100%;margin:0 0 8px">Kargo mesajıyla aç</button>
   <div class="row"><button onclick="izinOnay()">İzin ver ve aç</button><button class="g" onclick="izinDlg.close()">Vazgeç</button></div>
 </dialog>
 
@@ -532,24 +531,27 @@ function eylemHtml(m){
 let bekleyen=null;
 function izinAc(tur,id){
   const m=musteriler.find(x=>x.id===id); if(!m)return;
-  $('izinKargoBtn').classList.toggle('hide',tur!=='wa');
   const no=m.telefon||(telGibi(m.whatsapp)?m.whatsapp:'');
   bekleyen={tur,href:tur==='wa'?waHref(no):telHref(no)};
+  try{
+    if(localStorage.getItem('izin_'+tur)==='1'){
+      const hrf=bekleyen.href; bekleyen=null; if(!hrf)return;
+      if(tur==='wa')window.open(hrf,'_blank','noopener'); else location.href=hrf;
+      return;
+    }
+  }catch(e){}
   if(tur==='wa'){
     $('izinBaslik').textContent="WhatsApp'ı aç";
-    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> ile WhatsApp sohbeti açılacak.<br><br>Mezat Kayıt, WhatsApp mesajlarınıza erişmez; mesajlarınızı okumaz, göndermez ve saklamaz. Bu izin yalnızca bu işlem için geçerlidir.`;
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> ile WhatsApp sohbeti açılacak.<br><br>Mezat Kayıt, WhatsApp mesajlarınıza erişmez; mesajlarınızı okumaz, göndermez ve saklamaz. Bu izin bir kez istenir, sonraki dokunuşlarda tekrar sorulmaz.`;
   }else{
     $('izinBaslik').textContent='Aramayı başlat';
-    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> numarası telefonunuzun arama ekranında açılacak.<br><br>Mezat Kayıt, arama geçmişinize erişmez ve aramaları kaydetmez. Bu izin yalnızca bu işlem için geçerlidir.`;
+    $('izinMetin').innerHTML=`<b>${esc(m.ad_soyad)}</b> numarası telefonunuzun arama ekranında açılacak.<br><br>Mezat Kayıt, arama geçmişinize erişmez ve aramaları kaydetmez. Bu izin bir kez istenir, sonraki dokunuşlarda tekrar sorulmaz.`;
   }
   $('izinDlg').showModal();
 }
-function izinKargo(){
-  const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
-  window.open(b.href+'?text='+encodeURIComponent(kargoMetni()),'_blank','noopener');
-}
 function izinOnay(){
   const b=bekleyen; bekleyen=null; $('izinDlg').close(); if(!b||!b.href)return;
+  try{localStorage.setItem('izin_'+b.tur,'1')}catch(e){}
   if(b.tur==='wa')window.open(b.href,'_blank','noopener'); else location.href=b.href;
 }
 function satirHtml(m){
